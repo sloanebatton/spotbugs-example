@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.9.3" sequence="0" timestamp="1752070015095" analysisTimestamp="1752071859876" release="">
+  <Project projectName="">
+    <Jar>./build/classes/java/main/org/example/Main.class</Jar>
+    <SrcDir>/home/dorian/git/sonarsource/spotbugs-example/src/main/java</SrcDir>
+  </Project>
+  <BugInstance type="BC_VACUOUS_INSTANCEOF" priority="2" rank="17" abbrev="BC" category="STYLE" instanceHash="25eff9bb01373d6d412bb49a8b1733fa" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="571">
+    <ShortMessage>instanceof will always return true</ShortMessage>
+    <LongMessage>instanceof will always return true for all non-null values in org.example.Main.alwaysTrue(), since all org.example.Main are instances of org.example.Main</LongMessage>
+    <Class classname="org.example.Main" primary="true">
+      <SourceLine classname="org.example.Main" start="5" end="19" sourcefile="Main.java" sourcepath="org/example/Main.java" relSourcepath="org/example/Main.java">
+        <Message>At Main.java:[lines 5-19]</Message>
+      </SourceLine>
+      <Message>In class org.example.Main</Message>
+    </Class>
+    <Method classname="org.example.Main" name="alwaysTrue" signature="()Z" isStatic="false" primary="true">
+      <SourceLine classname="org.example.Main" start="19" end="19" startBytecode="0" endBytecode="2" sourcefile="Main.java" sourcepath="org/example/Main.java" relSourcepath="org/example/Main.java"/>
+      <Message>In method org.example.Main.alwaysTrue()</Message>
+    </Method>
+    <Type descriptor="Lorg/example/Main;" role="TYPE_FOUND">
+      <SourceLine classname="org.example.Main" start="5" end="19" sourcefile="Main.java" sourcepath="org/example/Main.java" relSourcepath="org/example/Main.java">
+        <Message>At Main.java:[lines 5-19]</Message>
+      </SourceLine>
+      <Message>Actual type org.example.Main</Message>
+    </Type>
+    <Type descriptor="Lorg/example/Main;" role="TYPE_EXPECTED">
+      <SourceLine classname="org.example.Main" start="5" end="19" sourcefile="Main.java" sourcepath="org/example/Main.java" relSourcepath="org/example/Main.java">
+        <Message>At Main.java:[lines 5-19]</Message>
+      </SourceLine>
+      <Message>Expected org.example.Main</Message>
+    </Type>
+    <SourceLine classname="org.example.Main" primary="true" start="19" end="19" startBytecode="1" endBytecode="1" sourcefile="Main.java" sourcepath="org/example/Main.java" relSourcepath="org/example/Main.java">
+      <Message>At Main.java:[line 19]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugCategory category="STYLE">
+    <Description>Dodgy code</Description>
+  </BugCategory>
+  <BugPattern type="BC_VACUOUS_INSTANCEOF" abbrev="BC" category="STYLE" cweid="571">
+    <ShortDescription>instanceof will always return true</ShortDescription>
+    <Details><![CDATA[
+
+<p>
+This instanceof test will always return true (unless the value being tested is null).
+Although this is safe, make sure it isn't
+an indication of some misunderstanding or some other logic error.
+If you really want to test the value for being null, perhaps it would be clearer to do
+better to do a null test rather than an instanceof test.
+</p>
+
+    ]]></Details>
+  </BugPattern>
+  <BugCode abbrev="BC">
+    <Description>Bad casts of object references</Description>
+  </BugCode>
+  <Errors errors="0" missingClasses="0"></Errors>
+  <FindBugsSummary timestamp="Wed, 9 Jul 2025 16:06:55 +0200" total_classes="1" referenced_classes="20" total_bugs="1" total_size="10" num_packages="1" java_version="17.0.15" vm_version="17.0.15+6" cpu_seconds="5.76" clock_seconds="0.71" peak_mbytes="198.16" alloc_mbytes="15944.00" gc_seconds="0.00" priority_2="1">
+    <FileStats path="org/example/Main.java" bugCount="1" size="10" bugHash="4f9ce400f5221e5eb8551075f707fc6c"/>
+    <PackageStats package="org.example" total_bugs="1" total_types="1" total_size="10" priority_2="1">
+      <ClassStats class="org.example.Main" sourceFile="Main.java" interface="false" size="10" bugs="1" priority_2="1"/>
+    </PackageStats>
+    <FindBugsProfile>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="177" invocations="463" avgMicrosecondsPerInvocation="383" maxMicrosecondsPerInvocation="9181" standardDeviationMicrosecondsPerInvocation="812"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="36" invocations="20" avgMicrosecondsPerInvocation="1819" maxMicrosecondsPerInvocation="6867" standardDeviationMicrosecondsPerInvocation="2111"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="24" invocations="20" avgMicrosecondsPerInvocation="1224" maxMicrosecondsPerInvocation="5298" standardDeviationMicrosecondsPerInvocation="1506"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="23" invocations="100" avgMicrosecondsPerInvocation="230" maxMicrosecondsPerInvocation="1994" standardDeviationMicrosecondsPerInvocation="298"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="21" invocations="465" avgMicrosecondsPerInvocation="47" maxMicrosecondsPerInvocation="1386" standardDeviationMicrosecondsPerInvocation="82"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="19" invocations="46" avgMicrosecondsPerInvocation="429" maxMicrosecondsPerInvocation="7190" standardDeviationMicrosecondsPerInvocation="1129"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" totalMilliseconds="18" invocations="20" avgMicrosecondsPerInvocation="911" maxMicrosecondsPerInvocation="14801" standardDeviationMicrosecondsPerInvocation="3194"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="16" invocations="425" avgMicrosecondsPerInvocation="39" maxMicrosecondsPerInvocation="630" standardDeviationMicrosecondsPerInvocation="84"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="15" invocations="20" avgMicrosecondsPerInvocation="770" maxMicrosecondsPerInvocation="5879" standardDeviationMicrosecondsPerInvocation="1296"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="12" invocations="20" avgMicrosecondsPerInvocation="645" maxMicrosecondsPerInvocation="3622" standardDeviationMicrosecondsPerInvocation="943"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="12" invocations="3" avgMicrosecondsPerInvocation="4059" maxMicrosecondsPerInvocation="11625" standardDeviationMicrosecondsPerInvocation="5351"/>
+    </FindBugsProfile>
+  </FindBugsSummary>
+  <ClassFeatures></ClassFeatures>
+  <History></History>
+</BugCollection>

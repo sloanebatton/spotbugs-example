@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.9.3" sequence="0" timestamp="1752070015095" analysisTimestamp="1752071859876" release="">
+  <Project projectName="">
+    <SrcDir>/home/dorian/git/sonarsource/spotbugs-example/src/main/java</SrcDir>
+  </Project>
+  <BugInstance type="BC_VACUOUS_INSTANCEOF" priority="2" rank="17" abbrev="BC" category="STYLE" instanceHash="25eff9bb01373d6d412bb49a8b1733fa" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="571">
+    <LongMessage>instanceof will always return true for all non-null values in org.example.Main.alwaysTrue(), since all org.example.Main are instances of org.example.Main</LongMessage>
+    <SourceLine classname="org.example.Main" primary="true" start="19" end="19" startBytecode="1" endBytecode="1" sourcefile="Main.java" sourcepath="org/example/Main.java" relSourcepath="org/example/Main.java">
+      <Message>At Main.java:[line 19]</Message>
+    </SourceLine>
+  </BugInstance>
+  </BugCollection>
